@@ -1,0 +1,53 @@
+{
+  "name": "@yusukeshib/pi-disk",
+  "version": "0.1.0",
+  "description": "Free disk space in the pi footer and as a tool, and a note to root agents when it runs low.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "disk",
+    "babysit"
+  ],
+  "license": "MIT",
+  "author": "Yusuke Shibata <yusukeshib@gmail.com>",
+  "homepage": "https://github.com/yusukeshib/pi-disk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yusukeshib/pi-disk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yusukeshib/pi-disk/issues"
+  },
+  "type": "module",
+  "files": [
+    "index.ts",
+    "disk.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "prepublishOnly": "npm run check",
+    "release": "npm publish --access public"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
+    "@types/bun": "^1.3.0",
+    "@types/node": "^24.10.0",
+    "typebox": "^1.4.9",
+    "typescript": "^5.9.3"
+  }
+}
